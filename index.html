@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Aldo Coppola">
-  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/">
-  <meta property="og:image" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/preview.jpg?v=square">
+  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/?gift=alexander">
+  <meta property="og:image" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/preview.jpg?v=alexander-square">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="1200">
@@ -551,34 +551,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       justify-items: center;
       gap: 12px;
       padding-block: 18px 22px;
-      width: min(calc(100% - 36px), 400px, max(260px, calc((100svh - 120px) * .461538)));
+      width: min(calc(100% - 36px), 496px);
     }
     .cover-sheet {
       display: flex;
       width: 100%;
-      aspect-ratio: 6 / 13;
+      aspect-ratio: 1;
       flex-direction: column;
-      justify-content: flex-start;
       align-items: center;
-      gap: clamp(18px, 5vh, 42px);
+      container-type: inline-size;
       border: 1px solid #eae4e4;
-      padding: clamp(28px, 9svh, 76px) clamp(14px, 4vw, 29px) 23px;
     }
-    .lettering {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-    }
+    .cover-sheet .brand { margin-top: 6.83cqw; gap: 1.5cqw; }
+    .cover-sheet .brand img { width: 13cqw; }
+    .cover-sheet .brand-caption { font-size: 2.917cqw; letter-spacing: .075em; }
+    .lettering { width: 67.75cqw; margin: 2.667cqw 0 0; padding: 0; }
     .lettering img { display: block; width: 100%; height: auto; }
     .cover-offer {
+      margin-top: 5.167cqw;
       text-align: center;
-      color: var(--ink);
-      font: 300 clamp(20px, 6vw, 28px)/1.16 "Sofia Sans Condensed", "Arial Narrow", sans-serif;
+      font: 300 4.575cqw/1.06 "Sofia Sans Condensed", "Arial Narrow", sans-serif;
     }
-    .offer-label { font-size: .79em; letter-spacing: .085em; }
-    .offer-list li { text-wrap: balance; }
+    .offer-label { color: var(--ink); font-size: 3.25cqw; letter-spacing: .13em; }
     .offer-list, .card-service-list { list-style: none; padding: 0; margin: 0; }
-    .offer-list { display: grid; gap: .38em; margin-top: .5em; }
+    .offer-list { display: grid; justify-items: center; gap: 1.917cqw; margin-top: 2.333cqw; color: var(--red); }
+    .offer-list li { max-width: 52cqw; }
     .card-service-list { margin-top: 12px; font-size: clamp(13px, 1.65vw, 17px); line-height: 1.4; }
     .card-service-list li + li { margin-top: 5px; }
     .has-service-list :is(.service-front,.service-back) {
@@ -618,14 +615,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     h1 em { display: block; font-weight: 600; color: #453b3b; }
     .recipient-name { display: block; }
-    .message {
-      margin-top: 23px;
-      max-width: 29ch;
-      color: var(--muted);
-      font-size: 16px;
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-    }
+    #greeting-title { font-size: clamp(52px, 6.65vw, 95px); }
+    .layout[data-view="details"] { grid-template-rows: auto 1fr; }
+    .layout[data-view="details"] .scene { aspect-ratio: auto; }
     .actions { grid-area: actions; align-self: start; padding-bottom: 100px; }
     .button {
       display: inline-flex;
@@ -766,17 +758,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .back .front-label { color: #6a5450; }
     .service-back { font: 600 clamp(32px, 4.2vw, 62px)/.95 var(--display); letter-spacing: -.043em; }
-    .facts { margin-top: 22px; border-top: 1px solid #4f332b3d; }
+    .facts { margin-top: 19px; border-top: 1px solid #4f332b3d; }
     .fact { display: grid; grid-template-columns: 102px minmax(0,1fr); gap: 10px; padding-block: 10px; border-bottom: 1px solid #4f332b3d; }
     .fact dt { font-size: 12px; color: #654d47; }
     .fact dd { font-size: 13px; font-weight: 700; line-height: 1.5; }
-    .fact small { display: block; font-size: 11px; font-weight: 400; color: #654d47; margin-top: 3px; }
-    .booking { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .booking { margin-top: 18px; display: grid; }
     .booking .button { padding-inline: 8px; min-height: 46px; }
     .booking-web { background: var(--red); color: white; }
     .booking-web:hover { background: #78102a; }
-    .booking-phone { color: #392421; border-color: #8d6d63; }
-    .booking-phone:hover { background: #f7f3f3; }
     .notice { margin-top: 13px; color: #604946; font-size: 11px; }
     .layout:not([data-view="sealed"]) .pack { visibility: visible; }
     .layout[data-view="details"] .card { transform: rotateY(180deg); }
@@ -815,6 +804,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       border-top: 1px solid var(--line);
       color: #585354;
       font: 400 14px/1.45 Roboto, Arial, sans-serif;
+    }
+    .back .center-directory {
+      width: 100%;
+      max-width: none;
+      margin-top: 19px;
+      padding-block: 18px 0;
+      font-size: 13px;
+    }
+    .back .center-directory h2 { font-size: 20px; }
+    .back .center-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    .back .center-region li { padding-block: 8px; }
+    .brand-footer { padding-block: 4px 26px; text-align: center; }
+    .brand-footer a {
+      display: inline-flex; align-items: center; min-height: 36px; padding-inline: 8px;
+      color: var(--red); font-size: 12px; text-underline-offset: 3px;
     }
     .center-directory h2 { font: 400 24px/1.2 Roboto, Arial, sans-serif; color: var(--ink); }
     .center-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px; margin-top: 19px; }
@@ -868,8 +872,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .kicker { display: none; }
       h1 { font-size: clamp(54px, 13.5vw, 86px); margin-top: 0; text-wrap: unset; }
       h1 em { display: inline; }
-      .recipient-name { display: inline; }
-      .message { font-size: 14px; margin: 6px auto 0; max-width: 40ch; }
+      #greeting-title { font-size: clamp(44px, 11vw, 69px); }
+      #greeting-title em { display: block; }
+      .layout[data-view="details"] { grid-template-rows: auto auto auto; }
       .scene { min-height: 0; padding: 17px; }
       .scene { aspect-ratio: auto; }
       .sealed-view .button { width: 100%; }
@@ -914,8 +919,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="copy">
       <p class="kicker">Подарочный сертификат</p>
       <div id="greeting" hidden>
-        <h1 id="greeting-title" tabindex="-1"><span class="recipient-name"></span> <em>для Вас</em></h1>
-        <p class="message" id="greeting-text"></p>
+        <h1 id="greeting-title" tabindex="-1"><span class="recipient-name"></span> <em>для вас в подарок</em></h1>
       </div>
     </div>
 
@@ -936,16 +940,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p class="front-label">Детали сертификата</p>
             <h2 class="service-back" id="service" tabindex="-1"></h2>
             <ol class="card-service-list" id="detail-services" hidden></ol>
-            <dl class="facts">
-              <div class="fact"><dt>Действует по</dt><dd><time id="expiry"></time></dd></div>
-              <div class="fact"><dt>Центр</dt><dd><span id="center"></span><small id="address"></small></dd></div>
-              <div class="fact" id="number-row" hidden><dt>Номер</dt><dd id="number"></dd></div>
+            <dl class="facts" id="certificate-facts" hidden>
+              <div class="fact" id="number-row"><dt>Номер</dt><dd id="number"></dd></div>
             </dl>
             <div class="booking">
               <a class="button booking-web" id="booking-link" target="_blank" rel="noopener noreferrer">Онлайн-запись</a>
-              <a class="button booking-phone" id="phone-link">Позвонить</a>
             </div>
             <p class="notice">При записи сообщите, что у Вас подарочный сертификат.</p>
+            <div id="center-directory-card"></div>
           </section>
         </div>
       </div>
@@ -961,7 +963,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </footer>
 
 
-  <section class="page center-directory" aria-labelledby="center-directory-title">
+  <div id="center-directory-home">
+  <section class="page center-directory" id="center-directory" aria-labelledby="center-directory-title">
     <h2 id="center-directory-title">Адреса центров красоты</h2>
     <div class="center-grid">
       <section class="center-region" aria-label="Москва">
@@ -1032,19 +1035,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </section>
     </div>
   </section>
+  </div>
+
+  <footer class="page brand-footer">
+    <a href="https://aldocoppola.ru/" target="_blank" rel="noopener noreferrer">aldocoppola.ru</a>
+  </footer>
 
   <noscript><p class="page static-fallback">Для просмотра сертификата откройте страницу в браузере с включённым JavaScript.</p></noscript>
 
   <script type="application/json" id="certificate-data">
   {
-    "recipient": "Елена",
+    "recipient": "Александр",
     "service": "Стрижка\nКонсультация и процедура у косметолога\nМаникюр",
-    "message": "Пусть у Вас будет время для себя.",
-    "expiry": "2027-06-30",
-    "center": "Aldo Coppola Bosco Vesna",
-    "address": "Новый Арбат, 19, стр. 1, −1 этаж",
-    "phone": "+7 495 783 7373",
-    "bookingUrl": "https://n1237621.yclients.com/",
+    "bookingUrl": "https://aldocoppola.ru/price/",
     "number": ""
   }
   </script>
@@ -1058,9 +1061,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const pack = byId("pack");
       const front = byId("front");
       const details = byId("details");
-      const formatDate = new Intl.DateTimeFormat("ru-RU", {
-        day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
-      });
+      const directory = byId("center-directory");
+      const directoryHome = byId("center-directory-home");
+      const directoryCard = byId("center-directory-card");
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
       const data = JSON.parse(byId("certificate-data").textContent);
       let openingTimer = 0;
@@ -1087,10 +1090,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         activate(pack, !sealed);
         activate(front, !sealed && !reverse);
         activate(details, reverse);
-      }
-
-      function phoneNumber(value) {
-        return value.replace(/[\s()-]/g, "");
+        const destination = reverse ? directoryCard : directoryHome;
+        if (directory.parentNode !== destination) {
+          destination.append(directory);
+        }
       }
 
       function renderServices() {
@@ -1105,7 +1108,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const list = byId(id);
           list.replaceChildren(...services.map((service) => {
             const item = document.createElement("li");
-            item.textContent = service;
+            item.textContent = id === "cover-services" ? service.replace(/ у (?=\S)/g, " у\u00a0") : service;
             return item;
           }));
           list.hidden = id !== "cover-services" && !multiple;
@@ -1114,18 +1117,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       function render() {
         gift.querySelector(".recipient-name").textContent = data.recipient.replace(/[,\s]+$/, "") + ",";
-        byId("greeting-text").textContent = data.message;
-        byId("greeting-text").hidden = !data.message;
         renderServices();
-        byId("expiry").dateTime = data.expiry;
-        byId("expiry").textContent = formatDate.format(new Date(data.expiry + "T12:00:00Z"));
-        byId("center").textContent = data.center;
-        byId("address").textContent = data.address;
-        byId("address").hidden = !data.address;
         byId("number").textContent = data.number;
-        byId("number-row").hidden = !data.number;
-        byId("phone-link").href = "tel:" + phoneNumber(data.phone);
-        byId("phone-link").setAttribute("aria-label", "Позвонить: " + data.phone);
+        byId("certificate-facts").hidden = !data.number;
         byId("booking-link").href = data.bookingUrl;
       }
 
@@ -1153,8 +1147,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         gift.classList.remove("is-opening");
         setView(turnToDetails ? "details" : "front");
         if (turnToDetails) {
-          byId("service").focus({ preventScroll: true });
-          showInView(byId("scene"));
+          const service = byId("service");
+          service.focus({ preventScroll: true });
+          showInView(service);
         } else {
           turnButton.focus({ preventScroll: true });
           showInView(byId("scene"));
