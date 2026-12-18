@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Aldo Coppola">
-  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/?gift=alexander&amp;v=bold-terms">
+  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/?gift=alexander&amp;v=gift-heading">
   <meta property="og:image" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/preview.png?v=regular">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -655,7 +655,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       text-wrap: balance;
     }
     h1 em { display: block; font-weight: 600; color: #453b3b; }
-    .recipient-name { display: block; }
     #greeting-title { font-size: clamp(52px, 6.65vw, 95px); }
     .button {
       display: inline-flex;
@@ -940,7 +939,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="copy">
       <p class="kicker">Подарочный сертификат</p>
       <div id="greeting">
-        <h1 id="greeting-title" tabindex="-1"><span class="recipient-name"></span> <em>для вас в подарок</em></h1>
+        <h1 id="greeting-title" tabindex="-1"><em>Для Вас в подарок:</em></h1>
       </div>
     </div>
 
@@ -1103,7 +1102,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function render() {
         const recipient = data.recipient.replace(/[,\s]+$/, "");
         byId("offer-salutation").textContent = `${data.salutation || recipient},`;
-        gift.querySelector(".recipient-name").textContent = recipient + ",";
         renderServices();
         byId("number").textContent = data.number;
         byId("certificate-facts").hidden = !data.number;
