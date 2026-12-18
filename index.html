@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Aldo Coppola">
-  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/?gift=alexander&amp;v=gift-heading">
+  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/?gift=alexander&amp;v=service-marks">
   <meta property="og:image" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/preview.png?v=regular">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -768,8 +768,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .front-title { width: min(65%, 272px); margin: 0 -3px 0 0; }
     .front-title img { display: block; width: 100%; height: auto; }
     .face.front { padding-bottom: clamp(33px, 9.5vw, 58px); }
-    .front .card-service-list { margin-top: 20px; font-size: clamp(15.3px, 1.89vw, 21.6px); line-height: 1.4; }
+    .front .card-service-list {
+      margin-top: 20px;
+      padding-inline-start: 20pt;
+      font-size: clamp(15.3px, 1.89vw, 21.6px);
+      line-height: 1.4;
+    }
+    .front .card-service-list li { position: relative; }
     .front .card-service-list li + li { margin-top: 7px; }
+    .front .card-service-list li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -12px;
+      top: .7em;
+      width: 1mm;
+      height: 1px;
+      background: var(--logo-red);
+      transform: translateY(-50%);
+    }
     .front-label {
       color: #d3c4bd;
       font-size: 10px;
