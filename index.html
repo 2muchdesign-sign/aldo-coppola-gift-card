@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Aldo Coppola">
-  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/?gift=alexander&amp;v=one-face">
+  <meta property="og:url" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/?gift=alexander&amp;v=terms">
   <meta property="og:image" content="https://2muchdesign-sign.github.io/aldo-coppola-gift-card/preview.png?v=logo-red">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -577,11 +577,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .offer-list, .card-service-list { list-style: none; padding: 0; margin: 0; }
     .offer-list { display: grid; justify-items: center; gap: 1.917cqw; margin-top: 2.333cqw; color: var(--logo-red); }
     .offer-list li { max-width: 52cqw; }
-    .card-service-list { margin-top: 12px; font-size: clamp(13px, 1.65vw, 17px); line-height: 1.4; }
-    .card-service-list li + li { margin-top: 5px; }
-    .has-service-list .service-details {
-      font-size: clamp(32px, 4.2vw, 52px);
-    }
+    .certificate-terms { margin-top: 12px; font-size: clamp(13px, 1.65vw, 17px); line-height: 1.4; }
+    .certificate-terms p + p { margin-top: 5px; }
     .layout {
       --drift: 0px;
       display: grid;
@@ -729,7 +726,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .front-title { width: min(65%, 272px); margin: -4px -3px 0 0; }
     .front-title img { display: block; width: 100%; height: auto; }
     .face.front { padding-bottom: clamp(33px, 9.5vw, 58px); }
-    .front .card-service-list { margin-top: 20px; font-size: clamp(17px, 2.1vw, 24px); }
+    .front .card-service-list { margin-top: 20px; font-size: clamp(17px, 2.1vw, 24px); line-height: 1.4; }
     .front .card-service-list li + li { margin-top: 7px; }
     .front-label {
       color: #d3c4bd;
@@ -753,12 +750,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       box-shadow: 0 16px 42px #1a101321;
     }
     .certificate-details .front-label { color: #6a5450; }
-    .service-details { font: 600 clamp(32px, 4.2vw, 62px)/.95 var(--display); letter-spacing: -.043em; }
     .facts { margin-top: 19px; border-top: 1px solid #4f332b3d; }
     .fact { display: grid; grid-template-columns: 102px minmax(0,1fr); gap: 10px; padding-block: 10px; border-bottom: 1px solid #4f332b3d; }
     .fact dt { font-size: 12px; color: #654d47; }
     .fact dd { font-size: 13px; font-weight: 700; line-height: 1.5; }
-    .notice { margin-top: 13px; color: #604946; font-size: 11px; }
     .layout.is-opening .pack { animation: unwrap 1.12s var(--ease) both; }
     .layout.is-opening .case { animation: lower-tray 1.12s var(--ease) both; }
     .layout.is-opening .case-lid { animation: lift-lid 1.05s var(--ease) both; }
@@ -920,14 +915,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
 
-    <section class="certificate-details" id="details" aria-labelledby="service">
-      <p class="front-label">Детали сертификата</p>
-      <h2 class="service-details" id="service" tabindex="-1"></h2>
-      <ol class="card-service-list" id="detail-services" hidden></ol>
+    <section class="certificate-details" id="details" aria-labelledby="certificate-details-title">
+      <h2 class="front-label" id="certificate-details-title">Детали сертификата</h2>
+      <div class="certificate-terms">
+        <p>Сертификат может быть использован вами или вашими близкими.</p>
+        <p>При записи сообщите, что у Вас подарочный сертификат.</p>
+      </div>
       <dl class="facts" id="certificate-facts" hidden>
         <div class="fact" id="number-row"><dt>Номер</dt><dd id="number"></dd></div>
       </dl>
-      <p class="notice">При записи сообщите, что у Вас подарочный сертификат.</p>
       <section class="center-directory" id="center-directory" aria-labelledby="center-directory-title">
         <h2 id="center-directory-title">Адреса центров красоты</h2>
         <div class="center-grid">
@@ -1041,19 +1037,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       function renderServices() {
         const services = data.service.split("\n").map((service) => service.trim()).filter(Boolean);
-        const multiple = services.length > 1;
-        const title = multiple ? "Подарочные услуги" : services[0];
-        byId("service").textContent = title;
-        gift.classList.toggle("has-service-list", multiple);
-
-        for (const id of ["cover-services", "front-services", "detail-services"]) {
+        for (const id of ["cover-services", "front-services"]) {
           const list = byId(id);
           list.replaceChildren(...services.map((service) => {
             const item = document.createElement("li");
             item.textContent = id === "cover-services" ? service.replace(/ у (?=\S)/g, " у\u00a0") : service;
             return item;
           }));
-          list.hidden = id === "detail-services" && !multiple;
         }
       }
 
