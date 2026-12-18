@@ -762,10 +762,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .fact { display: grid; grid-template-columns: 102px minmax(0,1fr); gap: 10px; padding-block: 10px; border-bottom: 1px solid #4f332b3d; }
     .fact dt { font-size: 12px; color: #654d47; }
     .fact dd { font-size: 13px; font-weight: 700; line-height: 1.5; }
-    .booking { margin-top: 18px; display: grid; }
-    .booking .button { padding-inline: 8px; min-height: 46px; }
-    .booking-web { background: var(--red); color: white; }
-    .booking-web:hover { background: #78102a; }
     .notice { margin-top: 13px; color: #604946; font-size: 11px; }
     .layout:not([data-view="sealed"]) .pack { visibility: visible; }
     .layout[data-view="details"] .card { transform: rotateY(180deg); }
@@ -883,8 +879,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .face { min-height: 257px; padding: 19px; }
       .front::after { width: 13px; height: 24px; }
       .facts { margin-top: 16px; }
-      .booking { margin-top: 16px; }
-      .booking .button { font-size: 12px; gap: 7px; }
       .preview-footer { padding-block-start: 9px; font-size: 11px; }
     }
     @media (max-width: 355px) {
@@ -892,7 +886,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .scene { padding: 13px; }
       .face { padding: 15px; }
       .fact { grid-template-columns: 1fr; gap: 3px; }
-      .booking { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -943,9 +936,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <dl class="facts" id="certificate-facts" hidden>
               <div class="fact" id="number-row"><dt>Номер</dt><dd id="number"></dd></div>
             </dl>
-            <div class="booking">
-              <a class="button booking-web" id="booking-link" target="_blank" rel="noopener noreferrer">Онлайн-запись</a>
-            </div>
             <p class="notice">При записи сообщите, что у Вас подарочный сертификат.</p>
             <div id="center-directory-card"></div>
           </section>
@@ -1047,7 +1037,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   {
     "recipient": "Александр",
     "service": "Стрижка\nКонсультация и процедура у косметолога\nМаникюр",
-    "bookingUrl": "https://aldocoppola.ru/price/",
     "number": ""
   }
   </script>
@@ -1120,7 +1109,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         renderServices();
         byId("number").textContent = data.number;
         byId("certificate-facts").hidden = !data.number;
-        byId("booking-link").href = data.bookingUrl;
       }
 
       function showInView(node) {
